@@ -22,7 +22,8 @@ env.SMTP_USER = process.env.SMTP_USER || '';
 env.SMTP_PASS = process.env.SMTP_PASS || '';
 env.SMTP_SECURE = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : env.SMTP_PORT === 465;
 env.MAIL_FROM = process.env.MAIL_FROM || `FitTrack <${env.SMTP_USER || 'no-reply@fittrack.local'}>`;
-env.SMTP_CONFIGURED = Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS);
+env.BREVO_API_KEY = process.env.BREVO_API_KEY || '';
+env.SMTP_CONFIGURED = Boolean(env.BREVO_API_KEY || (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS));
 // New accounts must confirm their email with a code. Default: on when SMTP is configured, off otherwise.
 env.REQUIRE_EMAIL_VERIFICATION = process.env.REQUIRE_EMAIL_VERIFICATION
   ? process.env.REQUIRE_EMAIL_VERIFICATION === 'true'
