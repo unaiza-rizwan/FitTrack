@@ -1,0 +1,17 @@
+{
+  "name": "fittrack",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FitTrack - MERN Fitness Tracker",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n api,web -c green,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend run start",
+    "test": "npm --prefix backend test && npm --prefix frontend test"
+  },
+  "devDependencies": { "concurrently": "^9.0.1" }
+}

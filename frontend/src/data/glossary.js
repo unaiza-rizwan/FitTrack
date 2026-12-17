@@ -1,0 +1,25 @@
+/** Plain-language explanations. `key` is used by <Hint term="..."/> tooltips. */
+export const GLOSSARY = [
+  { key: 'calorie', term: 'Calorie (kcal)', text: 'The energy in food. Your body burns calories all day. Eat fewer than you burn to lose weight, more to gain.' },
+  { key: 'protein', term: 'Protein', text: 'Builds and repairs muscle. Found in eggs, chicken, fish, daal, paneer, yogurt. Aim for about 1.2 to 2 g per kg of body weight.' },
+  { key: 'carbs', term: 'Carbs', text: 'Your main fuel. Found in roti, rice, oats, fruit, potato. Choose whole grains and fruit most often.' },
+  { key: 'fat', term: 'Fat', text: 'Needed for hormones and vitamins. Choose nuts, olive oil, fish and a little ghee. Keep fried food small.' },
+  { key: 'fibre', term: 'Fibre', text: 'Keeps you full and your digestion healthy. Found in vegetables, fruit, daal and whole grains.' },
+  { key: 'bmr', term: 'BMR', text: 'Calories your body burns just staying alive (breathing, heartbeat) even if you rest all day.' },
+  { key: 'tdee', term: 'TDEE', text: 'Total calories you burn in a day including movement. This is your "maintenance" number.' },
+  { key: 'bmi', term: 'BMI', text: 'A rough number from weight and height. 18.5 to 24.9 is usually called healthy. It does not measure muscle, so use it as a hint only.' },
+  { key: 'set', term: 'Set', text: 'One group of repetitions. 3 sets of 10 means you do 10 reps, rest, do 10 more, rest, then 10 again.' },
+  { key: 'rep', term: 'Rep', text: 'One complete movement, for example one push-up.' },
+  { key: 'rest', term: 'Rest between sets', text: 'Wait 60 to 90 seconds between sets so your muscles can recover.' },
+  { key: 'volume', term: 'Volume', text: 'Sets × reps × weight. A simple number to see whether you are doing more over time.' },
+  { key: 'warmup', term: 'Warm-up', text: '5 minutes of easy movement (walking, arm circles) before training. It lowers injury risk.' },
+  { key: 'hiit', term: 'HIIT', text: 'Short bursts of hard effort with rests. Burns many calories in little time but is tiring, so start slowly.' },
+  { key: 'cardio', term: 'Cardio', text: 'Exercise that raises your heart rate for a while: walking, jogging, cycling, swimming.' },
+  { key: 'strength', term: 'Strength training', text: 'Moving weight (or your own body) to build muscle and strong bones.' },
+  { key: 'overload', term: 'Progressive overload', text: 'Slowly doing a bit more over time (one more rep or a little more weight). This is how you improve.' },
+  { key: 'streak', term: 'Streak', text: 'How many days in a row you logged a workout. Small steps every day beat one big effort.' },
+  { key: 'hydration', term: 'Hydration', text: 'Drinking enough water. About 30 to 35 ml per kg of body weight each day, more when it is hot or you train.' },
+  { key: 'deficit', term: 'Calorie deficit', text: 'Eating less than you burn. A deficit of about 300 to 500 kcal per day is a safe pace for most people.' },
+  { key: 'surplus', term: 'Calorie surplus', text: 'Eating more than you burn. A small surplus (250 to 400 kcal) helps build muscle.' },
+];
+export const hint = (key) => GLOSSARY.find((g) => g.key === key)?.text || '';

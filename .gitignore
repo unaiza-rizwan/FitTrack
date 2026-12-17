@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Backups
+backups/*
+!backups/.gitkeep
+
+# User uploads
+uploads/avatars/*
+!uploads/avatars/.gitkeep
+
+# Build files
+dist/
+build/
