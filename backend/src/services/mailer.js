@@ -19,6 +19,25 @@ function getTransport() {
  * Sends a real email through SMTP. When SMTP is not configured (local development) the message is
  * printed in the server console instead, so the flows can still be tried without a mail account.
  */
+
+function parseFrom(from) {
+  const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(from);
+  return m ? { name: m[1].replace(/^"|"$/g, '') || 'FitTrack', email: m[2] } : { name: 'FitTrack', email: from.trim() };
+}
+
+async function sendViaBrevo({ to, subject, text, html }) {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ sender: parseFrom(env.MAIL_FROM), to: [{ email: to }], subject, textContent: text, htmlContent: html }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(`Brevo responded ${res.status}: ${body.slice(0, 300)}`);
+  }
+}
+
 async function sendMail({ to, subject, text, html }) {
   if (!env.SMTP_CONFIGURED) {
     logger.info(`EMAIL (SMTP not configured, printed instead) to ${to}: ${subject}\n${text}`);
@@ -26,6 +45,10 @@ async function sendMail({ to, subject, text, html }) {
     console.log(`\n----- EMAIL to ${to} -----\n${subject}\n${text}\n--------------------------\n`);
     return { delivered: false };
   }
+  if (env.BREVO_API_KEY) {
+  await sendViaBrevo({ to, subject, text, html });
+  return { delivered: true };
+}
   await getTransport().sendMail({ from: env.MAIL_FROM, to, subject, text, html });
   return { delivered: true };
 }
