@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { showLength, showWeight, saveLength, saveWeight, unitLabels } from '../utils/units';
 import { dayKey } from '../utils/format';
+import HeightField from '../components/HeightField';
 import { Avatar, Field, Modal, PageHead, Switch } from '../components/ui';
 
 function ProfileTab() {
@@ -63,7 +64,7 @@ function ProfileTab() {
         <Field label="Bio" error={fe.bio} className="full">{(p) => <textarea {...p} className="input" value={f.bio} onChange={set('bio')} maxLength={240} />}</Field>
         <Field label="Gender">{(p) => <select {...p} className="input" value={f.gender} onChange={set('gender')}><option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select>}</Field>
         <Field label="Date of birth" error={fe.birthDate}>{(p) => <input {...p} className="input" type="date" value={f.birthDate} onChange={set('birthDate')} />}</Field>
-        <Field label={`Height (${L.length})`} error={fe.heightCm}>{(p) => <input {...p} className="input" type="number" step="0.1" inputMode="decimal" value={f.height} onChange={set('height')} />}</Field>
+        <HeightField key={units} units={units} value={f.height} onChange={(v) => setF({ ...f, height: v })} error={fe.heightCm} />
         <Field label={`Weight (${L.weight})`} error={fe.weightKg}>{(p) => <input {...p} className="input" type="number" step="0.1" inputMode="decimal" value={f.weight} onChange={set('weight')} />}</Field>
         <Field label="Fitness level">{(p) => <select {...p} className="input" value={f.fitnessLevel} onChange={set('fitnessLevel')}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>}</Field>
       </div>

@@ -228,8 +228,11 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .table tr:last-child td { border-bottom: 0; }
 
 /* ---------- modal ---------- */
-.overlay { position: fixed; inset: 0; z-index: 90; background: rgba(5, 10, 7, 0.7); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; animation: fade 0.18s ease; }
-.modal { width: min(720px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--shadow); animation: pop 0.22s ease; }
+.overlay { position: fixed; inset: 0; z-index: 90; background: rgba(5, 10, 7, 0.7); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface-2); animation: fade 0.18s ease; }
+.overlay::-webkit-scrollbar { width: 10px; }
+.overlay::-webkit-scrollbar-track { background: var(--surface-2); }
+.overlay::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+.modal { width: min(720px, 100%); margin: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--shadow); animation: pop 0.22s ease; }
 .modal.narrow { width: min(460px, 100%); }
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px 0; position: sticky; top: 0; background: var(--surface); z-index: 2; padding-bottom: 12px; }
 .modal-body { padding: 8px 24px 24px; }
@@ -485,3 +488,10 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .welcome { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
 .welcome .runner { width: 150px; }
 @media (prefers-reduced-motion: reduce) { .runner, .runner .speed path, .bell.wiggle svg { animation: none; } }
+/* height in feet and inches */
+.height-ft { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 6px; }
+.height-ft legend { padding: 0; margin-bottom: 6px; font-weight: 600; font-size: 0.88rem; color: var(--muted); }
+.height-row { display: flex; gap: 10px; }
+.height-box { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.height-box .input { min-width: 0; }
+.height-box span { color: var(--muted); font-weight: 600; }

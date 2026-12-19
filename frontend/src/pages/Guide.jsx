@@ -14,6 +14,8 @@ import { MENUS } from '../data/meals';
 import { PLANS, dayToExercises } from '../data/plans';
 import { GLOSSARY } from '../data/glossary';
 import { cap } from '../utils/format';
+import HeightField from '../components/HeightField';
+import { showLength, showWeight, saveLength, saveWeight, unitLabels } from '../utils/units';
 
 const TABS = [
   ['plan', 'My numbers', Calculator],
@@ -27,15 +29,19 @@ const TABS = [
 const ageFrom = (d) => (d ? Math.max(10, Math.floor((Date.now() - new Date(d).getTime()) / 31557600000)) : '');
 
 function Calc() {
-  const { user, setUser } = useAuth();
+  const { user, setUser, units } = useAuth();
+  const L = unitLabels(units);
+  const imperial = units === 'imperial';
   const toast = useToast();
   const [f, setF] = useState({
-    sex: user.gender === 'female' ? 'female' : 'male', age: ageFrom(user.birthDate) || 25, height: user.heightCm || 170, weight: user.weightKg || 70, activity: 'light', goal: 'maintain',
+    sex: user.gender === 'female' ? 'female' : 'male', age: ageFrom(user.birthDate) || 25, height: user.heightCm ? showLength(user.heightCm, units) : imperial ? 67 : 170, weight: user.weightKg ? showWeight(user.weightKg, units) : imperial ? 154 : 70, activity: 'light', goal: 'maintain',
   });
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  const ok = f.age >= 14 && f.age <= 90 && f.height >= 120 && f.height <= 230 && f.weight >= 30 && f.weight <= 250;
-  const r = useMemo(() => (ok ? calcPlan({ sex: f.sex, weightKg: Number(f.weight), heightCm: Number(f.height), age: Number(f.age), activity: f.activity, goal: f.goal }) : null), [f, ok]);
+  const heightCm = saveLength(f.height, units);
+  const weightKg = saveWeight(f.weight, units);
+  const ok = f.age >= 14 && f.age <= 90 && heightCm >= 120 && heightCm <= 230 && weightKg >= 30 && weightKg <= 250;
+  const r = useMemo(() => (ok ? calcPlan({ sex: f.sex, weightKg, heightCm, age: Number(f.age), activity: f.activity, goal: f.goal }) : null), [f, ok, heightCm, weightKg]);
 
   const apply = async () => {
     setBusy(true);
@@ -54,12 +60,12 @@ function Calc() {
         <div className="form-grid">
           <Field label="I am">{(p) => <select {...p} className="input" value={f.sex} onChange={set('sex')}><option value="male">Male</option><option value="female">Female</option></select>}</Field>
           <Field label="Age (years)">{(p) => <input {...p} className="input" type="number" min="14" max="90" value={f.age} onChange={set('age')} />}</Field>
-          <Field label="Height (cm)">{(p) => <input {...p} className="input" type="number" min="120" max="230" value={f.height} onChange={set('height')} />}</Field>
-          <Field label="Weight (kg)">{(p) => <input {...p} className="input" type="number" min="30" max="250" step="0.1" value={f.weight} onChange={set('weight')} />}</Field>
+          <HeightField units={units} value={f.height} onChange={(v) => setF({ ...f, height: v })} />
+          <Field label={`Weight (${L.weight})`}>{(p) => <input {...p} className="input" type="number" step="0.1" inputMode="decimal" value={f.weight} onChange={set('weight')} />}</Field>
           <Field label="How active are you?" className="full">{(p) => <select {...p} className="input" value={f.activity} onChange={set('activity')}>{ACTIVITY.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}</select>}</Field>
           <Field label="My goal" className="full">{(p) => <select {...p} className="input" value={f.goal} onChange={set('goal')}>{GOALS.map((g) => <option key={g.key} value={g.key}>{g.label}</option>)}</select>}</Field>
         </div>
-        {!ok && <p className="alert error">Check your age, height and weight. Use centimetres and kilograms here.</p>}
+        {!ok && <p className="alert error">Check your age, height and weight. They look too small or too large.</p>}
       </section>
 
       <section className="card stack result-card" aria-live="polite">
@@ -243,6 +249,7 @@ function Words() {
 }
 
 export default function Guide() {
+  const { units } = useAuth();
   const [tab, setTab] = useState('plan');
   return (
     <div className="page">
@@ -257,7 +264,7 @@ export default function Guide() {
         {TABS.map(([k, l, I]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}><I size={16} aria-hidden="true" /> {l}</button>)}
       </div>
       <div role="tabpanel" key={tab} className="tabpanel">
-        {tab === 'plan' && <Calc />}
+        {tab === 'plan' && <Calc key={units} />}
         {tab === 'exercises' && <Exercises />}
         {tab === 'foods' && <Foods />}
         {tab === 'menus' && <Menus />}

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { assetUrl } from '../api';
 import { initials } from '../utils/format';
@@ -49,7 +50,7 @@ export function Modal({ title, onClose, children, narrow, footer }) {
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; prev?.focus?.(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return (
+ return createPortal(
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={`modal ${narrow ? 'narrow' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId} ref={ref} tabIndex={-1}>
         <div className="modal-head">
@@ -61,9 +62,11 @@ export function Modal({ title, onClose, children, narrow, footer }) {
           {footer && <div className="modal-foot">{footer}</div>}
         </div>
       </div>
-    </div>
+    </div>,   
+    document.body,
   );
 }
+  
 
 export function Confirm({ title, message, confirmLabel = 'Delete', onConfirm, onClose, busy }) {
   return (
